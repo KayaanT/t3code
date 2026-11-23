@@ -3242,10 +3242,7 @@
     {
       "t": "span",
       "i": 2,
-      "c": [
-        " ",
-        "en el ordenador que abrió esta página"
-      ]
+      "c": [" ", "en el ordenador que abrió esta página"]
     }
   ],
   "b2d53b4d1d48fbef": [
@@ -3257,10 +3254,7 @@
     {
       "t": "span",
       "i": 2,
-      "c": [
-        " ",
-        "· quien lo ejecute obtiene este acceso"
-      ]
+      "c": [" ", "· quien lo ejecute obtiene este acceso"]
     }
   ],
   "c54cc9c75db9dc58": "Aprueba solo un inicio de sesión que acabes de iniciar.",
@@ -13340,5 +13334,6 @@
   "574c221a6f9a3a82": "Ofrecer Macs persistentes de Revyl",
   "e3d1a5914cf23c08": "Snapshot del Mac",
   "67a5d0ad9ce29e74": "Mac limpio",
-  "5f625a0892bec5cd": "Un Mac conserva su disco cuando se detiene. Se detiene cuando se cierra su dispositivo, o tras los minutos de inactividad sin que nadie lo abra ni escriba en él, y vuelve a iniciarse al abrirlo."
+  "5f625a0892bec5cd": "Un Mac conserva su disco cuando se detiene. Se detiene cuando se cierra su dispositivo, o tras los minutos de inactividad sin que nadie lo abra ni escriba en él, y vuelve a iniciarse al abrirlo.",
+  "97df44304fca8f42": "Este dispositivo ya no está abierto. Ábrelo de nuevo desde la lista de dispositivos."
 }

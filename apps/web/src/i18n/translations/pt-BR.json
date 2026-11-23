@@ -3242,10 +3242,7 @@
     {
       "t": "span",
       "i": 2,
-      "c": [
-        " ",
-        "no computador que abriu esta página"
-      ]
+      "c": [" ", "no computador que abriu esta página"]
     }
   ],
   "b2d53b4d1d48fbef": [
@@ -3257,10 +3254,7 @@
     {
       "t": "span",
       "i": 2,
-      "c": [
-        " ",
-        "· quem executar recebe este acesso"
-      ]
+      "c": [" ", "· quem executar recebe este acesso"]
     }
   ],
   "c54cc9c75db9dc58": "Aprove apenas um login que você acabou de iniciar.",
@@ -13345,5 +13339,6 @@
   "574c221a6f9a3a82": "Oferecer Macs persistentes da Revyl",
   "e3d1a5914cf23c08": "Snapshot do Mac",
   "67a5d0ad9ce29e74": "Mac limpo",
-  "5f625a0892bec5cd": "Um Mac mantém o disco quando para. Ele para quando o dispositivo é fechado, ou após os minutos ociosos sem ninguém abri-lo ou digitar nele, e inicia novamente ao ser aberto."
+  "5f625a0892bec5cd": "Um Mac mantém o disco quando para. Ele para quando o dispositivo é fechado, ou após os minutos ociosos sem ninguém abri-lo ou digitar nele, e inicia novamente ao ser aberto.",
+  "97df44304fca8f42": "Este dispositivo não está mais aberto. Abra-o novamente na lista de dispositivos."
 }

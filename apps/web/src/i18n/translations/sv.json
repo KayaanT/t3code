@@ -3242,10 +3242,7 @@
     {
       "t": "span",
       "i": 2,
-      "c": [
-        " ",
-        "på datorn som öppnade den här sidan"
-      ]
+      "c": [" ", "på datorn som öppnade den här sidan"]
     }
   ],
   "b2d53b4d1d48fbef": [
@@ -3257,10 +3254,7 @@
     {
       "t": "span",
       "i": 2,
-      "c": [
-        " ",
-        "· den som kör den får den här åtkomsten"
-      ]
+      "c": [" ", "· den som kör den får den här åtkomsten"]
     }
   ],
   "c54cc9c75db9dc58": "Godkänn bara en inloggning som du själv precis har startat.",
@@ -13352,5 +13346,6 @@
   "574c221a6f9a3a82": "Erbjud beständiga Revyl-Mac-datorer",
   "e3d1a5914cf23c08": "Mac-ögonblicksbild",
   "67a5d0ad9ce29e74": "Ren Mac",
-  "5f625a0892bec5cd": "En Mac behåller sin disk när den stoppas. Den stoppas när enheten stängs, eller efter vilominuterna utan att någon öppnar eller skriver i den, och startar igen när den öppnas."
+  "5f625a0892bec5cd": "En Mac behåller sin disk när den stoppas. Den stoppas när enheten stängs, eller efter vilominuterna utan att någon öppnar eller skriver i den, och startar igen när den öppnas.",
+  "97df44304fca8f42": "Enheten är inte längre öppen. Öppna den igen från enhetslistan."
 }
