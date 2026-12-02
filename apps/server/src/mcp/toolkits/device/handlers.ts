@@ -58,7 +58,7 @@ export function agentDeviceQuickStart(
       : host?.kind === "eas"
         ? "This is an Expo Simulators session in the cloud. It bills the Expo account per minute until it stops, so call device_close with shutdown: true when you are done. It starts with no apps installed: install-from-source <url> installs a build from a URL (iOS needs a .tar.gz containing a .app), and install uploads one from this machine."
         : host?.kind === "revyl"
-          ? "This is a Revyl cloud device (alpha in T3 Code). It bills the Revyl organization until it stops and ends on its own at the host's session limit, so call device_close with shutdown: true when you are done. It starts with the host's configured app installed."
+          ? "This is a Revyl cloud device (alpha in T3 Code). It bills the Revyl organization until it stops and ends on its own at the host's session limit, so call device_close with shutdown: true when you are done. It starts with the host's configured app installed. If the user already has its app connected to a dev server, such as an Expo dev client on a running `revyl dev` loop, keep that connection: edit the code and let it reload instead of starting another session, tunnel or Metro."
           : device.platform === "ios"
             ? "First use builds an XCTest runner and can take a couple of minutes; later commands are fast."
             : "The Android snapshot helper installs itself on first use.";
