@@ -67,6 +67,7 @@ const fakeRevyl = Effect.gen(function* () {
     { computer_id: string; state: string; run_session_id: string; runs: number }
   >();
   let rotated = false;
+  let sessionEnded = false;
   const http = HttpClient.make((request) =>
     Effect.sync(() => {
       const url = new URL(request.url);
@@ -132,6 +133,10 @@ const fakeRevyl = Effect.gen(function* () {
         return json({ ice_servers: [{ urls: "turn:turn.test" }], refresh_after_seconds: 600 });
       if (url.pathname.endsWith("/worker-connection/" + RUN_ID))
         return json({ status: "ready", whep_url: WHEP, ice_servers: [{ urls: "stun:stun.test" }] });
+      if (sessionEnded && url.pathname.includes("/device-proxy/"))
+        return json({ code: "worker_gone", ended_reason: "completed" }, 404);
+      if (url.pathname.endsWith("/device-proxy/" + RUN_ID + "/screenshot"))
+        return HttpClientResponse.fromWeb(request, new Response("phone-png"));
       if (url.pathname.endsWith("/health"))
         return json(
           rotated
@@ -171,7 +176,10 @@ const fakeRevyl = Effect.gen(function* () {
       }).pipe(Effect.orDie),
   });
   const ran = (command: string) => commands.filter(({ args }) => args[0] === command);
-  return { http, runner, requests, ran, actions, macActions, computers };
+  const endSession = () => {
+    sessionEnded = true;
+  };
+  return { http, runner, requests, ran, actions, macActions, computers, endSession };
 });
 
 const makeSecretResolver = () =>
@@ -344,6 +352,25 @@ describe("Revyl device host", () => {
       ]);
       expect(revyl.ran("close")).toHaveLength(0);
       expect(yield* fs.readDirectory(hostDir)).toEqual(["home"]);
+      yield* Scope.close(scope, Exit.void);
+    }).pipe(Effect.scoped, Effect.provide(layer)),
+  );
+
+  it.effect("forgets a session Revyl has ended once its screenshot is gone", () =>
+    Effect.gen(function* () {
+      const revyl = yield* fakeRevyl;
+      const { scope, ready, deviceId } = yield* openAndroid(revyl);
+      const android = (yield* ready.devices.list).devices.find(({ id }) => id === deviceId)!;
+      expect(new TextDecoder().decode(yield* ready.devices.screenshot(android))).toBe("phone-png");
+
+      revyl.endSession();
+      expect((yield* Effect.flip(ready.devices.screenshot(android)))._tag).toBe(
+        "DeviceOperationError",
+      );
+      expect((yield* ready.devices.list).devices.map((device) => device.id)).toEqual([
+        "revyl:android",
+      ]);
+      expect(revyl.ran("daemon")[0]?.args.slice(0, 2)).toEqual(["daemon", "stop"]);
       yield* Scope.close(scope, Exit.void);
     }).pipe(Effect.scoped, Effect.provide(layer)),
   );

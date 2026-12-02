@@ -28,6 +28,7 @@ import * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
 import {
   HttpClient,
+  HttpClientError,
   HttpClientRequest,
   HttpClientResponse,
   type HttpServerRequest,
@@ -478,6 +479,16 @@ export const make = Effect.fn("RevylDeviceHost.make")(function* (
       Effect.flatMap((response) => response.arrayBuffer),
       Effect.map((buffer) => new Uint8Array(buffer)),
       Effect.scoped,
+      Effect.tapError((error) =>
+        HttpClientError.isHttpClientError(error) &&
+        error.reason._tag === "StatusCodeError" &&
+        error.reason.response.status === 404
+          ? Effect.logInfo("Revyl ended the session", { runId: lease.runId }).pipe(
+              Effect.andThen(FiberMap.remove(maxAge, lease.runId)),
+              Effect.andThen(releaseLease(lease)),
+            )
+          : Effect.void,
+      ),
     );
 
   const computerRoute = (computerId: string, action = "") =>
